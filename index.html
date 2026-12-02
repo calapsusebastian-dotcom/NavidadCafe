@@ -40,6 +40,7 @@ h1{font-family:'Mountains of Christmas',cursive;font-size:clamp(40px,7vw,76px);l
 .controls button:nth-child(9){background:#8a5a32;box-shadow:0 4px 0 #4d2c12}
 .controls button:nth-child(10){background:#1b2c5e;border:2px solid #f2c230;box-shadow:0 4px 0 #000}
 .controls button:nth-child(11){background:linear-gradient(90deg,#e2323f,#f2c230,#2f9e4f);color:#fff;box-shadow:0 4px 0 #6b4a10;text-shadow:0 1px 2px #0008}
+.controls button:nth-child(12){background:#0d1b3d;border:2px solid #fff;box-shadow:0 4px 0 #000}
 .controls button:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 button[aria-pressed=true]{outline:3px solid #fff}
@@ -210,6 +211,12 @@ body.conga-on .stage{opacity:.2;transition:opacity .4s}
 .qmsg{min-height:28px;font-weight:800;font-size:18px;margin-top:8px}
 @media(max-width:760px){.rlay,.qlay{grid-template-columns:1fr}.qbox{min-height:260px}.opts{grid-template-columns:1fr}}
 
+
+.scd{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;padding:14px 16px 0;color:#fff;font-weight:800;font-size:clamp(16px,2.2vw,24px);text-align:center}
+.scd .big{display:inline-flex;align-items:baseline;gap:8px;background:#e2323f;border-radius:16px;padding:6px 18px;box-shadow:0 5px 0 #8e1424}
+.scd .big b{font:800 clamp(34px,5vw,58px)/1 Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.scd .hms{font-variant-numeric:tabular-nums;opacity:.9}
+
 @media(max-width:700px){.panel{grid-template-columns:1fr;padding:16px}.prev{min-height:260px}.prev .fig{max-width:150px}}
 
 @media(max-width:600px){.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 10px}.moon{display:none}.sign{font-size:14px}}
@@ -235,13 +242,14 @@ body.conga-on .stage{opacity:.2;transition:opacity .4s}
     <button id="sleighBtn">Llamar el trineo</button>
     <button id="fwBtn">Fuegos artificiales</button>
     <button id="gamesBtn">Juegos al azar</button>
+    <button id="fullBtn">Pantalla completa</button>
   </div>
 </header>
 <main class="stage" id="stage"></main>
 <footer>Navidad 2026</footer>
 <div class="ground" aria-hidden="true"></div>
 <div class="ward" id="ward" role="dialog" aria-modal="true" aria-labelledby="wt"><div class="panel"><div class="prev" id="prev"></div><div><h2 id="wt">Vestuario</h2><h3>Escoge el traje</h3><div class="outs" id="outs"></div><h3>¿Qué lleva en la mano?</h3><div class="props" id="props"></div><div class="acts"><button id="wrand" class="alt">Sorpréndeme</button><button id="wok">¡Listo!</button></div></div></div></div>
-<div class="show" id="show" role="dialog" aria-modal="true" aria-label="Desfile de duendes"><div class="prog"><i id="prog"></i></div><div class="track" id="track"></div><div class="showbar"><button id="sprev">Anterior</button><button id="spause">Pausa</button><span class="count" id="scount"></span><button id="snext">Siguiente</button><button id="sclose">Cerrar desfile</button></div></div>
+<div class="show" id="show" role="dialog" aria-modal="true" aria-label="Desfile de duendes"><div class="prog"><i id="prog"></i></div><div class="scd" id="scd"></div><div class="track" id="track"></div><div class="showbar"><button id="sprev">Anterior</button><button id="spause">Pausa</button><span class="count" id="scount"></span><button id="snext">Siguiente</button><button id="sfull">Pantalla completa</button><button id="sclose">Cerrar desfile</button></div></div>
 <div class="sleigh" id="sleigh" aria-hidden="true"></div>
 <div class="conga" id="conga" aria-hidden="true"></div>
 <canvas id="fw" aria-hidden="true"></canvas>
@@ -498,6 +506,7 @@ function tickCount(){const now=new Date(),[t,label,msg]=targets(now);
   lastTarget=t;let d=Math.max(0,t-now);const D=Math.floor(d/864e5);d-=D*864e5;const H=Math.floor(d/36e5);d-=H*36e5;const Mi=Math.floor(d/6e4);const S=Math.floor((d-Mi*6e4)/1e3);
   const u=(v,l)=>`<span class="u"><b>${String(v).padStart(2,'0')}</b><small>${l}</small></span>`;
   cnt.innerHTML=`<span class="lbl">Faltan</span>${u(D,D===1?'día':'días')}${u(H,'horas')}${u(Mi,'min')}${u(S,'seg')}<span class="lbl">${label}</span>`;
+  const p2=v=>String(v).padStart(2,'0');document.getElementById('scd').innerHTML=D>0?`<span>Faltan</span><span class="big"><b>${D}</b>${D===1?'día':'días'}</span><span>${label}</span><span class="hms">· ${p2(H)}:${p2(Mi)}:${p2(S)}</span>`:`<span>Faltan</span><span class="big"><b>${p2(H)}:${p2(Mi)}:${p2(S)}</b></span><span>${label}</span>`;
   // celebrar el propio día (25 de diciembre o 1 de enero)
   const md=now.getMonth()*100+now.getDate();if((md===1125||md===1)&&!tickCount.done){tickCount.done=true;fireworks(20,md===1?'¡Feliz Año Nuevo!':'¡Feliz Navidad!')}
 }
@@ -574,6 +583,17 @@ function qAnswer(k){if(qdone)return;qdone=true;clearInterval(qint);const i=qcur.
   document.getElementById('qscore').textContent='Puntos: '+qscore;qround++;}
 document.getElementById('opts').addEventListener('click',e=>{const b=e.target.closest('.ans');if(b)qAnswer(+b.dataset.k)});
 document.getElementById('qnext').addEventListener('click',qNew);
+
+
+// ---------- pantalla completa ----------
+const fsEl=document.documentElement;
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function toggleFs(){try{if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen).call(fsEl);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
+function fsLabel(){const t=isFs()?'Salir de pantalla completa':'Pantalla completa';document.getElementById('fullBtn').textContent=t;document.getElementById('sfull').textContent=t}
+document.getElementById('fullBtn').addEventListener('click',toggleFs);
+document.getElementById('sfull').addEventListener('click',toggleFs);
+document.addEventListener('fullscreenchange',fsLabel);document.addEventListener('webkitfullscreenchange',fsLabel);
+addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.target.closest('input,select,textarea'))toggleFs()});
 
 // guirnalda de luces
 const L=document.getElementById('lights');
