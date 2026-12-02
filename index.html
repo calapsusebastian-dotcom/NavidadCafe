@@ -39,6 +39,7 @@ h1{font-family:'Mountains of Christmas',cursive;font-size:clamp(40px,7vw,76px);l
 .controls button:nth-child(8){background:#ff7ad9;color:#4a0a3a;box-shadow:0 4px 0 #a8357f}
 .controls button:nth-child(9){background:#8a5a32;box-shadow:0 4px 0 #4d2c12}
 .controls button:nth-child(10){background:#1b2c5e;border:2px solid #f2c230;box-shadow:0 4px 0 #000}
+.controls button:nth-child(11){background:linear-gradient(90deg,#e2323f,#f2c230,#2f9e4f);color:#fff;box-shadow:0 4px 0 #6b4a10;text-shadow:0 1px 2px #0008}
 .controls button:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 button[aria-pressed=true]{outline:3px solid #fff}
@@ -152,6 +153,63 @@ body.conga-on .stage{opacity:.2;transition:opacity .4s}
 .party-msg{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(0);z-index:26;font-family:'Mountains of Christmas',cursive;font-size:clamp(48px,10vw,120px);color:#fff;text-shadow:0 6px 0 #e2323f,0 10px 40px #000;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1);text-align:center;line-height:1;padding:60px 80px;background:radial-gradient(closest-side,#0d1b3ddd,#0d1b3d00);white-space:nowrap}@media(max-width:600px){.party-msg{white-space:normal;padding:40px 20px}}
 .party-msg.on{transform:translate(-50%,-50%) scale(1)}
 
+
+/* juegos */
+.games{position:fixed;inset:0;z-index:28;background:#030a1fe6;display:none;align-items:center;justify-content:center;padding:12px}
+.games.open{display:flex}
+.gpanel{background:#fff8ee;color:#2a1a10;border-radius:22px;width:min(1000px,100%);max-height:95vh;overflow:auto;padding:20px 22px 24px;box-shadow:0 20px 60px #000a;position:relative}
+.gpanel h2{font-family:'Mountains of Christmas',cursive;font-size:40px;line-height:1;margin:0;color:#a5182a}
+.gtop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab,.gb{all:unset;cursor:pointer;font:800 15px Nunito,sans-serif;border-radius:999px;padding:10px 18px;background:#fff;border:3px solid #ead9c2;color:#4a2e18}
+.tab[aria-selected=true]{background:#e2323f;border-color:#e2323f;color:#fff}
+.gb{background:#2f9e4f;border-color:#2f9e4f;color:#fff;box-shadow:0 4px 0 #17502d}
+.gb.alt{background:#fff;color:#4a2e18;border-color:#ead9c2;box-shadow:none}
+.gb.big{font-size:20px;padding:14px 30px}
+.tab:focus-visible,.gb:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
+.gb:disabled{opacity:.5;cursor:default}
+.gx{all:unset;cursor:pointer;font:800 15px Nunito,sans-serif;color:#7a5a3a;padding:8px 12px}
+.gx:focus-visible{outline:3px solid #3a7bd5}
+.gview{display:none}.gview.on{display:block}
+.rlay{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
+.wheelbox{position:relative;max-width:460px;width:100%;margin:0 auto;aspect-ratio:1}
+.wheelbox svg{width:100%;height:100%;display:block}
+.wrot{position:absolute;inset:0;transition:transform 5.5s cubic-bezier(.12,.75,.12,1);transform-origin:50% 50%}.hub{position:absolute;inset:0;pointer-events:none}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:38px solid #1b2c5e;filter:drop-shadow(0 3px 2px #0006);z-index:2}
+.gside label{display:block;font-weight:800;margin:10px 0 6px;color:#5a3a20}
+.gside select,.gside input[type=text]{width:100%;font:600 16px Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid #ead9c2;background:#fff;color:#2a1a10}
+.chk{display:flex;gap:8px;align-items:center;font-weight:700;margin:12px 0}
+.chk input{width:22px;height:22px}
+.winner{margin-top:16px;min-height:120px;display:flex;gap:14px;align-items:center;background:#1b2c5e;color:#fff;border-radius:16px;padding:12px 16px}
+.winner .fig{width:90px;max-width:none;filter:none}
+.winner b{font-family:'Mountains of Christmas',cursive;font-size:34px;line-height:1;display:block;color:#f2c230}
+.winner.pop{animation:pop .5s}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}
+.nm{all:unset;cursor:pointer;background:#fff;border:3px solid #ead9c2;border-radius:12px;padding:10px;font:800 15px Nunito,sans-serif;text-align:center;color:#4a2e18}
+.nm.seen{border-color:#2f9e4f;background:#eaf8ee}
+.nm.seen::after{content:" · visto";font-weight:600;color:#2f9e4f;font-size:13px}
+.nm:focus-visible{outline:3px solid #3a7bd5}
+.reveal{background:radial-gradient(circle at 50% 30%,#2a4590,#0d1b3d);color:#fff;border-radius:16px;padding:20px;text-align:center;display:none}
+.reveal.on{display:block}
+.reveal h3{font-family:'Mountains of Christmas',cursive;font-size:34px;margin:0 0 10px;color:#f2c230}
+.cover{all:unset;cursor:pointer;display:block;margin:10px auto;width:min(260px,80%);aspect-ratio:3/4;border-radius:18px;background:repeating-linear-gradient(45deg,#e2323f 0 18px,#c01f2e 18px 36px);box-shadow:0 8px 0 #7a1020;position:relative;font:800 20px Nunito,sans-serif;color:#fff;text-align:center}
+.cover span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px}
+.cover:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.reveal .fig{width:min(220px,60%);max-width:none;margin:0 auto;display:block;animation:pop .6s}
+.reveal .who{font-family:'Mountains of Christmas',cursive;font-size:44px;line-height:1;color:#fff;text-shadow:0 3px 0 #e2323f;margin-top:6px}
+.note{font-size:14px;color:#7a5a3a;margin:6px 0 0}
+.qlay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.qbox{background:radial-gradient(circle at 50% 30%,#2a4590,#0d1b3d);border-radius:16px;display:flex;justify-content:center;align-items:flex-end;padding:16px;min-height:340px;overflow:hidden}
+.qbox .fig{width:min(240px,70%);max-width:none;transition:filter .3s}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.ans{all:unset;cursor:pointer;background:#fff;border:3px solid #ead9c2;border-radius:14px;padding:14px 10px;text-align:center;font:800 17px Nunito,sans-serif;color:#4a2e18}
+.ans:focus-visible{outline:3px solid #3a7bd5}
+.ans.ok{background:#2f9e4f;border-color:#2f9e4f;color:#fff}.ans.bad{background:#e2323f;border-color:#e2323f;color:#fff}
+.score{display:flex;gap:16px;font-weight:800;font-size:17px;color:#5a3a20}
+.timer{height:10px;background:#ead9c2;border-radius:6px;overflow:hidden}.timer i{display:block;height:100%;background:#f2c230;width:100%}
+.qmsg{min-height:28px;font-weight:800;font-size:18px;margin-top:8px}
+@media(max-width:760px){.rlay,.qlay{grid-template-columns:1fr}.qbox{min-height:260px}.opts{grid-template-columns:1fr}}
+
 @media(max-width:700px){.panel{grid-template-columns:1fr;padding:16px}.prev{min-height:260px}.prev .fig{max-width:150px}}
 
 @media(max-width:600px){.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 10px}.moon{display:none}.sign{font-size:14px}}
@@ -176,6 +234,7 @@ body.conga-on .stage{opacity:.2;transition:opacity .4s}
     <button id="congaBtn" aria-pressed="false">¡Conga!</button>
     <button id="sleighBtn">Llamar el trineo</button>
     <button id="fwBtn">Fuegos artificiales</button>
+    <button id="gamesBtn">Juegos al azar</button>
   </div>
 </header>
 <main class="stage" id="stage"></main>
@@ -187,6 +246,20 @@ body.conga-on .stage{opacity:.2;transition:opacity .4s}
 <div class="conga" id="conga" aria-hidden="true"></div>
 <canvas id="fw" aria-hidden="true"></canvas>
 <div class="party-msg" id="pmsg" aria-hidden="true"></div>
+<div class="games" id="games" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="gpanel">
+<div class="gtop"><h2 id="gt">Juegos al azar</h2><div class="tabs" role="tablist"><button class="tab" role="tab" data-v="ruleta" aria-selected="true">Ruleta navideña</button><button class="tab" role="tab" data-v="amigo" aria-selected="false">Amigo secreto</button><button class="tab" role="tab" data-v="quien" aria-selected="false">¿Quién es el duende?</button></div><button class="gx" id="gclose">Cerrar ✕</button></div>
+<section class="gview on" id="v-ruleta"><div class="rlay"><div class="wheelbox"><div class="pointer"></div><div id="wheelrot" class="wrot"><svg viewBox="-250 -250 500 500"><g id="wheel"></g></svg></div><svg class="hub" viewBox="-250 -250 500 500"><circle r="34" fill="#fff8ee" stroke="#1b2c5e" stroke-width="6"/><text y="7" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="18" fill="#a5182a">¡Gira!</text></svg></div>
+<div class="gside"><label for="task">¿Qué vamos a sortear?</label><select id="task"><option>¿Quién reza la novena hoy?</option><option>¿Quién trae los buñuelos?</option><option>¿Quién invita el tinto?</option><option>¿Quién baila primero?</option><option>¿Quién cuenta un chiste?</option><option>¿Quién canta el villancico?</option><option>¿Quién se gana el premio?</option><option value="custom">Escribir otra pregunta…</option></select>
+<input type="text" id="taskc" placeholder="Escribe la pregunta" style="display:none;margin-top:8px">
+<label class="chk"><input type="checkbox" id="remove"> Sacar de la ruleta a quien ya salió</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gb big" id="spin">¡Girar la ruleta!</button><button class="gb alt" id="resetw">Volver a meter a todos</button></div>
+<div class="winner" id="winner"><div><span id="wq">Gira la ruleta para ver a quién le toca.</span></div></div><p class="note" id="wcount"></p></div></div></section>
+<section class="gview" id="v-amigo"><p style="margin:0">Cada persona busca su nombre, toca para descubrir a su amigo secreto y lo oculta antes de pasarle el computador al siguiente. Nadie se saca a sí mismo.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="gb" id="draw">Hacer el sorteo</button><span class="note" id="drawnote" style="align-self:center"></span></div>
+<div class="names" id="names"></div>
+<div class="reveal" id="reveal"><h3 id="rtitle"></h3><button class="cover" id="cover"><span>Toca aquí para descubrir a tu amigo secreto</span></button><div id="rfig"></div><button class="gb alt" id="rhide" style="margin-top:14px">Ocultar y pasar al siguiente</button></div></section>
+<section class="gview" id="v-quien"><div class="qlay"><div class="qbox" id="qbox"></div><div><div class="score"><span id="qscore">Puntos: 0</span><span id="qround">Ronda 1</span></div><p style="margin:10px 0 8px">La cara se va aclarando poco a poco. ¡Adivina rápido para ganar más puntos!</p><div class="timer"><i id="qtimer"></i></div><div class="opts" id="opts"></div><div class="qmsg" id="qmsg"></div><button class="gb" id="qnext">Siguiente duende</button></div></div></section>
+</div></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <script>
 {
@@ -429,6 +502,78 @@ function tickCount(){const now=new Date(),[t,label,msg]=targets(now);
   const md=now.getMonth()*100+now.getDate();if((md===1125||md===1)&&!tickCount.done){tickCount.done=true;fireworks(20,md===1?'¡Feliz Año Nuevo!':'¡Feliz Navidad!')}
 }
 tickCount();setInterval(tickCount,1000);
+
+
+// ---------- juegos al azar ----------
+const games=document.getElementById('games');
+const tabs=[...games.querySelectorAll('.tab')];
+function showTab(v){tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));games.querySelectorAll('.gview').forEach(g=>g.classList.toggle('on',g.id==='v-'+v));if(v==='quien'&&!qcur)qNew();}
+tabs.forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.v)));
+document.getElementById('gamesBtn').addEventListener('click',()=>{buildWheel();renderNames();games.classList.add('open');tabs[0].focus()});
+function closeGames(){games.classList.remove('open');clearInterval(qint);document.getElementById('gamesBtn').focus()}
+document.getElementById('gclose').addEventListener('click',closeGames);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&games.classList.contains('open'))closeGames()});
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// ruleta
+let pool=elves.map((_,i)=>i),rot=0,spinning=false;
+const wheel=document.getElementById('wheel'),wrot=document.getElementById('wheelrot'),wslice=['#e2323f','#2f9e4f','#f2c230','#3a7bd5','#7b4bb3','#f08a24'];
+function buildWheel(){const n=pool.length,s=360/n,R=240;let g='';
+  pool.forEach((i,k)=>{const a0=(-90+k*s)*Math.PI/180,a1=(-90+(k+1)*s)*Math.PI/180,am=(-90+(k+.5)*s);
+    g+=`<path d="M0 0L${(R*Math.cos(a0)).toFixed(1)} ${(R*Math.sin(a0)).toFixed(1)}A${R} ${R} 0 ${s>180?1:0} 1 ${(R*Math.cos(a1)).toFixed(1)} ${(R*Math.sin(a1)).toFixed(1)}Z" fill="${wslice[k%wslice.length]}" stroke="#fff" stroke-width="3"/>`;
+    const sz=Math.min(78,Math.max(40,560/n)),r=R-sz*0.62;
+    g+=`<g transform="rotate(${am+90}) translate(0 ${-r})"><circle r="${sz*0.42}" fill="#fff8ee"/><image href="${IMG[elves[i][0]]}" x="${-sz*0.62}" y="${-sz*0.6}" width="${sz*1.24}" height="${sz*1.2}" clip-path="circle(${sz*0.4}px at 50% 50%)"/></g>`});
+  g+=`<circle r="${R}" fill="none" stroke="#1b2c5e" stroke-width="8"/>`;
+  wheel.innerHTML=g;document.getElementById('wcount').textContent=`${n} ${n===1?'persona':'personas'} en la ruleta`;
+  document.getElementById('spin').disabled=n<1;}
+const task=document.getElementById('task'),taskc=document.getElementById('taskc');
+task.addEventListener('change',()=>{taskc.style.display=task.value==='custom'?'block':'none';if(task.value==='custom')taskc.focus()});
+document.getElementById('spin').addEventListener('click',()=>{
+  if(spinning||!pool.length)return;spinning=true;const n=pool.length,s=360/n,k=Math.floor(Math.random()*n);
+  const target=((360-(k+.5)*s+(Math.random()-.5)*s*0.6)%360+360)%360;const curr=((rot%360)+360)%360;
+  rot+=5*360+((target-curr+360)%360);wrot.style.transform=`rotate(${rot}deg)`;
+  const w=document.getElementById('winner');w.classList.remove('pop');document.getElementById('wq').textContent='Girando…';
+  setTimeout(()=>{const i=pool[k],c=get(i);const q=task.value==='custom'?(taskc.value.trim()||'¿A quién le toca?'):task.value;
+    w.innerHTML=`${fig(i,c.o,c.p)}<div><span>${q.replace(/[<>&]/g,'')}</span><b>¡${elves[i][1]}!</b></div>`;void w.offsetWidth;w.classList.add('pop');
+    fireworks(2.5);jump(stage.querySelectorAll('.elf')[i]);
+    if(document.getElementById('remove').checked){pool.splice(k,1);setTimeout(()=>{rot=0;wrot.style.transition='none';wrot.style.transform='rotate(0deg)';buildWheel();void wrot.offsetWidth;wrot.style.transition=''},1200)}
+    spinning=false},5600);
+});
+document.getElementById('resetw').addEventListener('click',()=>{if(spinning)return;pool=elves.map((_,i)=>i);rot=0;wrot.style.transition='none';wrot.style.transform='rotate(0deg)';buildWheel();void wrot.offsetWidth;wrot.style.transition=''});
+// amigo secreto
+let sec=null,seen={};try{const d=JSON.parse(localStorage.getItem('duendes-amigo')||'null');if(d&&d.n===elves.length){sec=d.m;seen=d.seen||{}}}catch(e){}
+const saveSec=()=>{try{localStorage.setItem('duendes-amigo',JSON.stringify({n:elves.length,m:sec,seen}))}catch(e){}};
+function derange(n){let p;do{p=shuffle([...Array(n).keys()])}while(p.some((v,i)=>v===i));return p}
+let confirmRedo=false;const drawBtn=document.getElementById('draw'),drawnote=document.getElementById('drawnote');
+function renderNames(){const box=document.getElementById('names');
+  drawBtn.textContent=sec?(confirmRedo?'¿Seguro? Toca otra vez para repetir':'Repetir el sorteo'):'Hacer el sorteo';
+  drawnote.textContent=sec?'Sorteo listo. Busca tu nombre:':'Primero hay que hacer el sorteo.';
+  box.innerHTML=sec?elves.map(([id,n],i)=>`<button class="nm${seen[id]?' seen':''}" data-i="${i}">${n}</button>`).join(''):'';}
+drawBtn.addEventListener('click',()=>{if(sec&&!confirmRedo){confirmRedo=true;renderNames();return}confirmRedo=false;sec=derange(elves.length);seen={};saveSec();document.getElementById('reveal').classList.remove('on');renderNames()});
+let rIdx=-1;
+document.getElementById('names').addEventListener('click',e=>{const b=e.target.closest('.nm');if(!b)return;rIdx=+b.dataset.i;
+  document.getElementById('rtitle').textContent=`Hola, ${elves[rIdx][1]}`;document.getElementById('cover').style.display='block';document.getElementById('rfig').innerHTML='';
+  document.getElementById('names').style.display='none';document.getElementById('reveal').classList.add('on');document.getElementById('cover').focus()});
+document.getElementById('cover').addEventListener('click',()=>{const j=sec[rIdx],c=get(j);document.getElementById('cover').style.display='none';
+  document.getElementById('rfig').innerHTML=`<p style="margin:0">Tu amigo secreto es…</p>${fig(j,c.o,c.p)}<div class="who">${elves[j][1]}</div>`;seen[elves[rIdx][0]]=1;saveSec();fireworks(1.5)});
+document.getElementById('rhide').addEventListener('click',()=>{document.getElementById('reveal').classList.remove('on');document.getElementById('names').style.display='';renderNames()});
+// ¿quién es?
+let qcur=null,qscore=0,qround=1,qint=null,qstart=0,qdone=false;const QT=12000;
+function qNew(){const i=Math.floor(Math.random()*elves.length);qcur={i};qdone=false;const c=get(i);
+  document.getElementById('qbox').innerHTML=fig(i,c.o,c.p);const f=document.querySelector('#qbox .fig');f.style.filter='blur(22px) grayscale(1)';
+  const others=shuffle(elves.map((_,k)=>k).filter(k=>k!==i)).slice(0,3);const opts=shuffle([i,...others]);
+  document.getElementById('opts').innerHTML=opts.map(k=>`<button class="ans" data-k="${k}">${elves[k][1]}</button>`).join('');
+  document.getElementById('qmsg').textContent='';document.getElementById('qround').textContent='Ronda '+qround;
+  qstart=performance.now();clearInterval(qint);qint=setInterval(()=>{const p=Math.min(1,(performance.now()-qstart)/QT);
+    f.style.filter=`blur(${(22*(1-p)).toFixed(1)}px) grayscale(${(1-p).toFixed(2)})`;document.getElementById('qtimer').style.width=((1-p)*100)+'%';
+    if(p>=1){clearInterval(qint);if(!qdone)qAnswer(-1)}},60)}
+function qAnswer(k){if(qdone)return;qdone=true;clearInterval(qint);const i=qcur.i,f=document.querySelector('#qbox .fig');f.style.filter='none';
+  const left=Math.max(0,1-(performance.now()-qstart)/QT);
+  document.querySelectorAll('.ans').forEach(b=>{const v=+b.dataset.k;if(v===i)b.classList.add('ok');else if(v===k)b.classList.add('bad')});
+  if(k===i){const pts=10+Math.round(left*90);qscore+=pts;document.getElementById('qmsg').textContent=`¡Correcto! +${pts} puntos`;fireworks(1.2)}
+  else document.getElementById('qmsg').textContent=k<0?`¡Se acabó el tiempo! Era ${elves[i][1]}`:`¡Uy, no! Era ${elves[i][1]}`;
+  document.getElementById('qscore').textContent='Puntos: '+qscore;qround++;}
+document.getElementById('opts').addEventListener('click',e=>{const b=e.target.closest('.ans');if(b)qAnswer(+b.dataset.k)});
+document.getElementById('qnext').addEventListener('click',qNew);
 
 // guirnalda de luces
 const L=document.getElementById('lights');
