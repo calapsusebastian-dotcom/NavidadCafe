@@ -531,7 +531,7 @@ document.getElementById('spin').addEventListener('click',()=>{
   if(spinning||!pool.length)return;spinning=true;const n=pool.length,s=360/n,k=Math.floor(Math.random()*n);
   const target=((360-(k+.5)*s+(Math.random()-.5)*s*0.6)%360+360)%360;const curr=((rot%360)+360)%360;
   rot+=5*360+((target-curr+360)%360);wrot.style.transform=`rotate(${rot}deg)`;
-  const w=document.getElementById('winner');w.classList.remove('pop');document.getElementById('wq').textContent='Girando…';
+  const w=document.getElementById('winner');w.classList.remove('pop');w.innerHTML='<div><span>Girando…</span></div>';
   setTimeout(()=>{const i=pool[k],c=get(i);const q=task.value==='custom'?(taskc.value.trim()||'¿A quién le toca?'):task.value;
     w.innerHTML=`${fig(i,c.o,c.p)}<div><span>${q.replace(/[<>&]/g,'')}</span><b>¡${elves[i][1]}!</b></div>`;void w.offsetWidth;w.classList.add('pop');
     fireworks(2.5);jump(stage.querySelectorAll('.elf')[i]);
